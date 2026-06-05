@@ -1,0 +1,261 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-inter), 'Inter', system-ui, sans-serif;
+  --font-sans: var(--font-inter), 'Inter', system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* ─── BioSentry Brand Tokens ─── */
+  --color-brand-bg:        var(--brand-bg);
+  --color-brand-bg-card:   var(--brand-bg-card);
+  --color-brand-bg-muted:  var(--brand-bg-muted);
+  --color-brand-primary:   var(--brand-primary);
+  --color-brand-primary-fg:var(--brand-primary-fg);
+  --color-brand-danger:    var(--brand-danger);
+  --color-brand-danger-fg: var(--brand-danger-fg);
+  --color-brand-warning:   var(--brand-warning);
+  --color-brand-warning-fg:var(--brand-warning-fg);
+  --color-brand-success:   var(--brand-success);
+  --color-brand-success-fg:var(--brand-success-fg);
+  --color-brand-border:    var(--brand-border);
+  --color-brand-text:      var(--brand-text);
+  --color-brand-text-muted:var(--brand-text-muted);
+  --color-brand-accent:    var(--brand-accent);
+}
+
+:root {
+  /* ══════════════════════════════════════════════
+     BioSentry Industrial — Design System Tokens
+     Edit here → propagates everywhere.
+
+     Palette:
+       Navy    #001B47  → deep background / brand authority
+       Green   #2ECC71  → success / IoT online / low risk
+       Red     #FF4D4D  → danger / critical / destructive
+       Yellow  #FFE600  → warning / moderate / gamification
+
+     Derived tones (10% steps for surfaces / borders):
+       Navy-900  #001B47  base dark
+       Navy-800  #002966  cards on dark
+       Navy-700  #003580  elevated surfaces
+       Navy-600  #0A4699  accents / active borders
+       Navy-100  #E6EBF5  light surface (light mode)
+       Navy-50   #F0F3FA  page bg (light mode)
+
+     All component colours MUST reference these vars.
+  ══════════════════════════════════════════════ */
+
+  /* Brand primitives */
+  --brand-navy-900:   #001B47;
+  --brand-navy-800:   #002966;
+  --brand-navy-700:   #003580;
+  --brand-navy-600:   #0A4699;
+  --brand-navy-100:   #CBD8EE;
+  --brand-navy-50:    #E8EEF8;
+
+  --brand-green:      #2ECC71;
+  --brand-green-dark: #27AE60;
+  --brand-green-bg:   rgba(46, 204, 113, 0.12);
+
+  --brand-red:        #FF4D4D;
+  --brand-red-dark:   #E53E3E;
+  --brand-red-bg:     rgba(255, 77, 77, 0.10);
+
+  --brand-yellow:     #FFE600;
+  --brand-yellow-dark:#D4BF00;
+  --brand-yellow-bg:  rgba(255, 230, 0, 0.12);
+
+  /* Semantic aliases used in components */
+  --brand-bg:         #F0F3FA;
+  --brand-bg-card:    #FFFFFF;
+  --brand-bg-muted:   #E8EEF8;
+  --brand-primary:    var(--brand-navy-900);
+  --brand-primary-fg: #FFFFFF;
+  --brand-danger:     var(--brand-red);
+  --brand-danger-fg:  #FFFFFF;
+  --brand-warning:    var(--brand-yellow);
+  --brand-warning-fg: var(--brand-navy-900);
+  --brand-success:    var(--brand-green);
+  --brand-success-fg: #FFFFFF;
+  --brand-border:     var(--brand-navy-100);
+  --brand-text:       var(--brand-navy-900);
+  --brand-text-muted: #4A6080;
+  --brand-accent:     var(--brand-navy-600);
+
+  /* Chart colors */
+  --chart-brand-1:    var(--brand-green);
+  --chart-brand-2:    var(--brand-red);
+  --chart-brand-3:    var(--brand-yellow);
+  --chart-brand-4:    var(--brand-navy-600);
+  --chart-brand-5:    #A78BFA;
+
+  /* shadcn/ui mapping */
+  --background:             var(--brand-bg);
+  --foreground:             var(--brand-text);
+  --card:                   var(--brand-bg-card);
+  --card-foreground:        var(--brand-text);
+  --popover:                var(--brand-bg-card);
+  --popover-foreground:     var(--brand-text);
+  --primary:                var(--brand-navy-900);
+  --primary-foreground:     #FFFFFF;
+  --secondary:              var(--brand-bg-muted);
+  --secondary-foreground:   var(--brand-text);
+  --muted:                  var(--brand-bg-muted);
+  --muted-foreground:       var(--brand-text-muted);
+  --accent:                 var(--brand-navy-600);
+  --accent-foreground:      #FFFFFF;
+  --destructive:            var(--brand-red);
+  --border:                 var(--brand-border);
+  --input:                  var(--brand-border);
+  --ring:                   var(--brand-navy-600);
+  --chart-1:                var(--brand-green);
+  --chart-2:                var(--brand-red);
+  --chart-3:                var(--brand-yellow);
+  --chart-4:                var(--brand-navy-600);
+  --chart-5:                #A78BFA;
+  --radius:                 0.625rem;
+  --sidebar:                var(--brand-bg-card);
+  --sidebar-foreground:     var(--brand-text);
+  --sidebar-primary:        var(--brand-navy-900);
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent:         var(--brand-bg-muted);
+  --sidebar-accent-foreground: var(--brand-text);
+  --sidebar-border:         var(--brand-border);
+  --sidebar-ring:           var(--brand-navy-600);
+}
+
+/* ── Dark mode: full navy dark theme ── */
+.dark {
+  --brand-bg:         var(--brand-navy-900);
+  --brand-bg-card:    var(--brand-navy-800);
+  --brand-bg-muted:   var(--brand-navy-700);
+  --brand-border:     rgba(203, 216, 238, 0.15);
+  --brand-text:       #E8EEF8;
+  --brand-text-muted: var(--brand-navy-100);
+
+  --background:         var(--brand-navy-900);
+  --foreground:         #E8EEF8;
+  --card:               var(--brand-navy-800);
+  --card-foreground:    #E8EEF8;
+  --popover:            var(--brand-navy-800);
+  --popover-foreground: #E8EEF8;
+  --primary:            var(--brand-green);
+  --primary-foreground: var(--brand-navy-900);
+  --secondary:          var(--brand-navy-700);
+  --secondary-foreground: #E8EEF8;
+  --muted:              var(--brand-navy-700);
+  --muted-foreground:   var(--brand-navy-100);
+  --accent:             var(--brand-navy-600);
+  --accent-foreground:  #E8EEF8;
+  --destructive:        var(--brand-red);
+  --border:             rgba(203, 216, 238, 0.15);
+  --input:              rgba(203, 216, 238, 0.15);
+  --ring:               var(--brand-navy-600);
+  --sidebar:            var(--brand-navy-800);
+  --sidebar-foreground: #E8EEF8;
+  --sidebar-primary:    var(--brand-green);
+  --sidebar-primary-foreground: var(--brand-navy-900);
+  --sidebar-accent:     var(--brand-navy-700);
+  --sidebar-accent-foreground: #E8EEF8;
+  --sidebar-border:     rgba(203, 216, 238, 0.15);
+  --sidebar-ring:       var(--brand-navy-600);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-color: var(--brand-bg);
+    color: var(--brand-text);
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* ── Brand utility classes (use in components instead of arbitrary hex) ── */
+@layer utilities {
+  /* Surfaces */
+  .bg-brand           { background-color: var(--brand-bg); }
+  .bg-brand-card      { background-color: var(--brand-bg-card); }
+  .bg-brand-muted     { background-color: var(--brand-bg-muted); }
+  .bg-brand-primary   { background-color: var(--brand-primary); }
+  .bg-brand-success   { background-color: var(--brand-success); }
+  .bg-brand-danger    { background-color: var(--brand-danger); }
+  .bg-brand-warning   { background-color: var(--brand-warning); }
+  .bg-brand-accent    { background-color: var(--brand-accent); }
+
+  /* Subtle tinted surfaces */
+  .bg-brand-success-subtle { background-color: var(--brand-green-bg); }
+  .bg-brand-danger-subtle  { background-color: var(--brand-red-bg); }
+  .bg-brand-warning-subtle { background-color: var(--brand-yellow-bg); }
+  .bg-brand-primary-subtle { background-color: rgba(0,27,71,0.07); }
+
+  /* Text */
+  .text-brand         { color: var(--brand-text); }
+  .text-brand-muted   { color: var(--brand-text-muted); }
+  .text-brand-primary { color: var(--brand-primary); }
+  .text-brand-success { color: var(--brand-green-dark); }
+  .text-brand-danger  { color: var(--brand-red-dark); }
+  .text-brand-warning { color: var(--brand-yellow-dark); }
+  .text-brand-accent  { color: var(--brand-accent); }
+
+  /* Borders */
+  .border-brand         { border-color: var(--brand-border); }
+  .border-brand-success { border-color: var(--brand-success); }
+  .border-brand-danger  { border-color: var(--brand-danger); }
+  .border-brand-warning { border-color: var(--brand-warning); }
+  .border-brand-accent  { border-color: var(--brand-accent); }
+
+  /* Left accent borders for alert cards */
+  .border-l-brand-success { border-left-color: var(--brand-success); }
+  .border-l-brand-danger  { border-left-color: var(--brand-danger); }
+  .border-l-brand-warning { border-left-color: var(--brand-warning); }
+
+  /* Rings */
+  .ring-brand-accent  { --tw-ring-color: var(--brand-accent); }
+}
